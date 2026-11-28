@@ -82,3 +82,32 @@ Implementation flow:
 5. Commit.
 
 Code should follow specification, not assumptions.
+
+## Specification Status Management
+
+AI assistants must not automatically change specification status.
+
+Suggested workflow:
+
+Draft
+→ Planned
+→ In Progress
+→ Implemented
+→ Validated
+
+Status transitions:
+
+Planned → In Progress
+Allowed when implementation work starts.
+
+In Progress → Implemented
+Allowed only after code generation is complete.
+
+Implemented → Validated
+Allowed only after:
+
+- Solution builds successfully
+- Acceptance criteria are satisfied
+- Human approval is provided
+
+AI assistants may recommend status changes but must not apply them automatically without approval.
