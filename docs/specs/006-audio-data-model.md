@@ -1,6 +1,7 @@
 # SPEC-006 Audio Data Model
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 

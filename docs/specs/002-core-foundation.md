@@ -1,6 +1,7 @@
 # SPEC-002 Core Foundation
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 

@@ -1,6 +1,7 @@
 # SPEC-001 Speech Engine
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 

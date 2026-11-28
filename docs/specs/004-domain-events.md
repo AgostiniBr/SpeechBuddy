@@ -1,6 +1,7 @@
 # SPEC-004 Domain Events
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 

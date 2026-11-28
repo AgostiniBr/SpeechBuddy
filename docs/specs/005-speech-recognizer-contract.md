@@ -1,6 +1,7 @@
 # SPEC-005 Speech Recognizer Contract
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 

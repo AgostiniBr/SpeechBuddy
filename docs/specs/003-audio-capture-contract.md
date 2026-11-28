@@ -1,6 +1,7 @@
 # SPEC-003 Audio Capture Contract
 Status: Planned
 Owner: Agostini
+Approval Mode: Automatic
 Implementation: Not Started
 Validation: Pending
 
