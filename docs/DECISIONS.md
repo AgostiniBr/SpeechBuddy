@@ -52,7 +52,6 @@ Benefits:
 - Simpler navigation
 - Clear separation between source code and documentation
 
-
 ---
 
 ## 2026-11-28
@@ -75,3 +74,17 @@ Results:
 Outcome:
 
 Documentation corrected before implementation phase.
+
+---
+
+## 2026-11-28
+
+### Async Operations Cancellation
+
+Decision:
+
+All asynchronous contracts should support CancellationToken.
+
+Reason:
+
+Improve cancellation support, testing, and application shutdown behavior.
