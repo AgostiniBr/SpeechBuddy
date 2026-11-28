@@ -51,3 +51,27 @@ Benefits:
 - Better compatibility with AI agents
 - Simpler navigation
 - Clear separation between source code and documentation
+
+
+---
+
+## 2026-11-28
+
+## Documentation Validation
+
+Decision:
+
+Validate project documentation using AI assistants before starting implementation.
+
+Reason:
+
+Ensure documentation is discoverable, consistent and usable by both humans and AI tools.
+
+Results:
+
+- Detected framework version inconsistency (.NET 8 vs .NET 9)
+- Detected documentation path inconsistency (spec vs specs)
+
+Outcome:
+
+Documentation corrected before implementation phase.

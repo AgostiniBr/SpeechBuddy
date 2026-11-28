@@ -14,7 +14,7 @@ SpeechBuddy é um software open source de reconhecimento de voz offline focado e
 
 ## Tecnologias
 
-- .NET 8
+- .NET 9
 - Avalonia UI
 - Vosk Speech Recognition
 - CommunityToolkit.Mvvm
