@@ -39,3 +39,21 @@ Future:
 ### SpeechBuddy.UI
 
 Cross-platform graphical interface.
+
+# Repository Structure
+
+The solution file is located at the repository root.
+
+Source projects are located under:
+
+src/
+
+Documentation is located under:
+
+docs/
+
+Specifications are located under:
+
+docs/specs/
+
+The architecture follows a simplified Clean Architecture approach.

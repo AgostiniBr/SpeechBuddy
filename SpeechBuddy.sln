@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37328.6 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Core", "SpeechBuddy.Core\SpeechBuddy.Core.csproj", "{4F071FE1-5607-4ABD-A8D0-9BC205DD2753}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Core", "src\SpeechBuddy.Core\SpeechBuddy.Core.csproj", "{4F071FE1-5607-4ABD-A8D0-9BC205DD2753}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Infrastructure", "SpeechBuddy.Infrastructure\SpeechBuddy.Infrastructure.csproj", "{04D64AB4-DD83-480D-92CC-EDA4BF96A51E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Infrastructure", "src\SpeechBuddy.Infrastructure\SpeechBuddy.Infrastructure.csproj", "{04D64AB4-DD83-480D-92CC-EDA4BF96A51E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Platform", "SpeechBuddy.Platform\SpeechBuddy.Platform.csproj", "{39CF70D2-758D-4734-89B9-52C963331481}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Platform", "src\SpeechBuddy.Platform\SpeechBuddy.Platform.csproj", "{39CF70D2-758D-4734-89B9-52C963331481}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. Presentation", "4. Presentation", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -17,7 +17,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Core", "1. Core", "{520E
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. Platform", "3. Platform", "{4E4D1EB2-C598-4668-8AA7-AA55E3A46466}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Console", "SpeechBuddy.Console\SpeechBuddy.Console.csproj", "{67F23B6F-1E34-4EE0-AECA-394CAEE67906}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpeechBuddy.Console", "src\SpeechBuddy.Console\SpeechBuddy.Console.csproj", "{67F23B6F-1E34-4EE0-AECA-394CAEE67906}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
