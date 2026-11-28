@@ -14,13 +14,22 @@ Provide a platform-independent representation of captured audio.
 ## Target Project
 SpeechBuddy.Core
 
+## Required File
+Create:
+AudioData.cs
+
+Location:
+SpeechBuddy.Core/Models
+
 ## Required Model
 
 ### AudioData
-Responsibilities:
-- Represent captured audio
-- Transport audio between components
-- Remain independent from any speech engine implementation
+The implementation must create a public class named AudioData.
+Required properties:
+- byte[] Data
+- int SampleRate
+- int Channels
+- DateTime Timestamp
 
 ## Required Properties
 
@@ -42,7 +51,13 @@ Capture timestamp.
 - No engine-specific references
 
 ## Acceptance Criteria
-- AudioData model exists
+- AudioData.cs exists
+- AudioData class exists
+- AudioData contains:
+  - Data
+  - SampleRate
+  - Channels
+  - Timestamp
 - Solution compiles successfully
 
 ## Out Of Scope
