@@ -4,7 +4,7 @@ public interface ISpeechEngine
 {
     event EventHandler<string>? TextRecognized;
 
-    Task StartAsync();
+    Task StartAsync(CancellationToken cancellationToken = default);
 
-    Task StopAsync();
+    Task StopAsync(CancellationToken cancellationToken = default);
 }

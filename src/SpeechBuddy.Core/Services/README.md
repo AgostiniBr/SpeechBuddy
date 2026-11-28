@@ -1,0 +1,1 @@
+This folder contains domain events used by SpeechBuddy.Core.
