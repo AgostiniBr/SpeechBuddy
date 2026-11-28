@@ -68,3 +68,17 @@ Examples of rejected proposals:
 - Low Resource Consumption
 
 If any proposal conflicts with these principles, reject the proposal.
+
+## Specification Driven Development
+
+Features must not be implemented without a specification.
+
+Implementation flow:
+
+1. Create or update specification.
+2. Review specification.
+3. Implement code.
+4. Validate build.
+5. Commit.
+
+Code should follow specification, not assumptions.
