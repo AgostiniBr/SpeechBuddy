@@ -2,5 +2,5 @@
 
 public interface ITextInjector
 {
-    void Type(string text);
+    void Inject(string text);
 }

@@ -3,6 +3,7 @@ using SpeechBuddy.Core.Interfaces;
 using SpeechBuddy.Infrastructure.Audio;
 using SpeechBuddy.Infrastructure.Recognizers;
 using SpeechBuddy.Infrastructure.Text;
+using SpeechBuddy.Platform.TextInjection;
 
 //--> Path model language
 var modelPath = Path.GetFullPath(
@@ -39,28 +40,54 @@ var capture = new MicrophoneAudioCapture();
 //--> Instance VoskSpeechRecognizer class using DI
 ISpeechRecognizer recognizer = new VoskSpeechRecognizer(modelPath);
 
-//--> Instance SpeechRecognitionService class
+//--> Instance VoiceCommandProcessor class
+var commandProcessor = new VoiceCommandProcessor();
+
+//--> Instance WindowsTextInjector class
+ITextInjector injector = new WindowsTextInjector();
+
+//--> Objects
 string ultimoTexto = string.Empty;
+bool modoDitado = false;
+
+//--> Instance SpeechRecognitionService class
 var service = new SpeechRecognitionService(modelPath);
 Console.Clear();
 Console.WriteLine("Programa on-line, fale algo: ");
 service.SpeechRecognized += (_, result) =>
 {
     var finalText = corrector.Apply(result.Text);
-    if (finalText != ultimoTexto)
+
+    if (finalText.Equals("ativar fala", StringComparison.OrdinalIgnoreCase))
     {
-        ultimoTexto = finalText;
-        if (finalText.Equals("limpar tela")) 
+        if (!modoDitado)
         {
-            Console.Clear();
-            Console.WriteLine("Programa on-line, fale algo: ");
-            Console.WriteLine("Caso queira começar uma nova frase diga 'Limpar tela'");
+            modoDitado = true;
+            Console.WriteLine("Modo ditado ativado");
+            return;
         }
-        else
+    }
+
+    if (finalText.Equals("parar fala", StringComparison.OrdinalIgnoreCase))
+    {
+        modoDitado = false;
+        Console.WriteLine("Modo ditado desativado");
+        return;
+    }
+
+    if (commandProcessor.Process(finalText)) { return; }
+    else
+    {
+        if (modoDitado)
         {
-            Console.SetCursorPosition(0, Console.CursorTop);
-            Console.Write($"Reconhecendo: {result.Text}          ");
-        }   
+            if (finalText != ultimoTexto)
+            {
+                ultimoTexto = finalText;
+                Console.SetCursorPosition(0, Console.CursorTop);
+                Console.Write($"Reconhecendo: {finalText}          ");
+                //injector.Inject(finalText);
+            }
+        }
     }
 };
 
