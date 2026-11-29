@@ -7,10 +7,11 @@ namespace SpeechBuddy.Infrastructure.Recognizers;
 
 public class VoskSpeechRecognizer : ISpeechRecognizer
 {
+    //--> DI
     public event EventHandler<SpeechResult>? ResultRecognized;
-
     private readonly VoskRecognizer _recognizer;
 
+    //--> Constructor
     public VoskSpeechRecognizer(string modelPath)
     {
         Vosk.Vosk.SetLogLevel(0);
@@ -20,25 +21,44 @@ public class VoskSpeechRecognizer : ISpeechRecognizer
 
     public Task<SpeechResult> RecognizeAsync(AudioData audioData, CancellationToken cancellationToken = default)
     {
-        if (_recognizer.AcceptWaveform(audioData.Data, audioData.Data.Length))
+        try
         {
-            var json = _recognizer.Result();
+            Task<SpeechResult> Retorno = null;
 
-            using var document = JsonDocument.Parse(json);
-
-            var text = document.RootElement.GetProperty("text").GetString() ?? string.Empty;
-
-            var result = new SpeechResult
+            if (_recognizer.AcceptWaveform(audioData.Data, audioData.Data.Length))
             {
-                Text = text,
-                Timestamp = DateTime.UtcNow
-            };
+                var json = _recognizer.Result();
+                using var document = JsonDocument.Parse(json);
+                var text = document.RootElement.GetProperty("text").GetString() ?? string.Empty;
+                var result = new SpeechResult
+                {
+                    Text = text,
+                    Timestamp = DateTime.UtcNow
+                };
+                ResultRecognized?.Invoke(this, result);
+                Retorno = Task.FromResult(result);
+            }
+            else
+            {
+                var json = _recognizer.PartialResult();
 
-            ResultRecognized?.Invoke(this, result);
+                using var document = JsonDocument.Parse(json);
 
-            return Task.FromResult(result);
+                if (document.RootElement.TryGetProperty("partial", out var partial))
+                {
+                    var text = partial.GetString() ?? string.Empty;
+
+                    Retorno = Task.FromResult(
+                        new SpeechResult
+                        {
+                            Text = text,
+                            Timestamp = DateTime.UtcNow
+                        });
+                }
+            }
+
+            return Retorno;
         }
-
-        return Task.FromResult(new SpeechResult());
+        catch (Exception) { return Task.FromResult(new SpeechResult()); }
     }
 }

@@ -6,9 +6,11 @@ namespace SpeechBuddy.Console;
 
 public class SpeechRecognitionService
 {
+    //--> DI
     private readonly MicrophoneAudioCapture _capture;
     private readonly VoskSpeechRecognizer _recognizer;
 
+    //--> Constructor
     public SpeechRecognitionService(string modelPath)
     {
         _capture = new MicrophoneAudioCapture();
@@ -20,28 +22,37 @@ public class SpeechRecognitionService
 
     private async void OnAudioCaptured(object? sender, byte[] data)
     {
-        var audio = new AudioData
+        try
         {
-            Data = data,
-            SampleRate = 16000,
-            Channels = 1,
-            Timestamp = DateTime.UtcNow
-        };
+            var audio = new AudioData
+            {
+                Data = data,
+                SampleRate = 16000,
+                Channels = 1,
+                Timestamp = DateTime.UtcNow
+            };
 
-        var result = await _recognizer.RecognizeAsync(audio);
-        if (!string.IsNullOrWhiteSpace(result.Text))
-        {
-            SpeechRecognized?.Invoke(this, result);
+            var result = await _recognizer.RecognizeAsync(audio);
+            if (!string.IsNullOrWhiteSpace(result.Text)) { SpeechRecognized?.Invoke(this, result); }
         }
+        catch (Exception) { }
     }
 
     public void Start()
     {
-        _capture.Start();
+        try
+        {
+            _capture.Start();
+        }
+        catch (Exception) { }
     }
 
     public void Stop()
     {
-        _capture.Stop();
+        try
+        {
+            _capture.Stop();
+        }
+        catch (Exception) { }
     }
 }

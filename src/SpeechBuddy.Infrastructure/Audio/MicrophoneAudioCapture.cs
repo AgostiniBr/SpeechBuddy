@@ -4,46 +4,43 @@ namespace SpeechBuddy.Infrastructure.Audio;
 
 public class MicrophoneAudioCapture
 {
+    //--> DI
     private readonly WaveIn _waveIn;
-
     public event EventHandler<byte[]>? AudioCaptured;
 
+    //--> Constructor
     public MicrophoneAudioCapture()
     {
-        _waveIn = new WaveIn
-        {
-            WaveFormat = new WaveFormat(
-                16000,
-                16,
-                1)
-        };
-
+        _waveIn = new WaveIn { WaveFormat = new WaveFormat(16000, 16, 1) };
         _waveIn.DataAvailable += OnDataAvailable;
     }
 
-    private void OnDataAvailable(
-        object? sender,
-        WaveInEventArgs e)
+    private void OnDataAvailable(object? sender, WaveInEventArgs e)
     {
-        var audio = new byte[e.BytesRecorded];
-
-        Array.Copy(
-            e.Buffer,
-            audio,
-            e.BytesRecorded);
-
-        AudioCaptured?.Invoke(
-            this,
-            audio);
+        try
+        {
+            var audio = new byte[e.BytesRecorded];
+            Array.Copy(e.Buffer, audio, e.BytesRecorded);
+            AudioCaptured?.Invoke(this, audio);
+        }
+        catch (Exception) { }
     }
 
     public void Start()
     {
-        _waveIn.StartRecording();
+        try
+        {
+            _waveIn.StartRecording();
+        }
+        catch (Exception) { }
     }
 
     public void Stop()
     {
-        _waveIn.StopRecording();
+        try
+        {
+            _waveIn.StopRecording();
+        }
+        catch (Exception) { }
     }
 }
