@@ -6,7 +6,5 @@ public interface ISpeechRecognizer
 {
     event EventHandler<SpeechResult>? ResultRecognized;
 
-    Task RecognizeAsync(
-        ReadOnlyMemory<byte> audioData,
-        CancellationToken cancellationToken = default);
+    Task<SpeechResult> RecognizeAsync(AudioData audioData, CancellationToken cancellationToken = default);
 }

@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SpeechBuddy.Core\SpeechBuddy.Core.csproj" />
+    <ProjectReference Include="..\SpeechBuddy.Infrastructure\SpeechBuddy.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
