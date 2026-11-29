@@ -112,6 +112,25 @@ Minor changes should be executed directly.
 Specifications may define an approval mode.
 Possible values:
 
+## Read Only Environments
+Some AI assistants operate in read-only environments.
+When running in read-only mode:
+- Do not claim that files were created.
+- Do not claim that files were modified.
+- Do not claim that code was applied.
+
+Instead use:
+"Generated file content"
+or
+"Generated implementation"
+
+The assistant must clearly indicate whether changes were:
+- Generated
+- Proposed
+- Applied
+
+Only changes physically written to the repository may be reported as Applied.
+
 ### Automatic
 The AI assistant may implement the specification without requesting approval when:
 - The specification is clear.
