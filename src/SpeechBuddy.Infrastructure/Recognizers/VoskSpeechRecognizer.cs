@@ -1,6 +1,6 @@
-﻿using System.Text.Json;
-using SpeechBuddy.Core.Interfaces;
+﻿using SpeechBuddy.Core.Interfaces;
 using SpeechBuddy.Core.Models;
+using System.Text.Json;
 using Vosk;
 
 namespace SpeechBuddy.Infrastructure.Recognizers;
@@ -9,42 +9,36 @@ public class VoskSpeechRecognizer : ISpeechRecognizer
 {
     public event EventHandler<SpeechResult>? ResultRecognized;
 
-    private readonly Model _model;
+    private readonly VoskRecognizer _recognizer;
 
     public VoskSpeechRecognizer(string modelPath)
     {
         Vosk.Vosk.SetLogLevel(0);
-
-        _model = new Model(modelPath);
+        var model = new Model(modelPath);
+        _recognizer = new VoskRecognizer(model, 16000.0f);
     }
 
-    public async Task<SpeechResult> RecognizeAsync(
-        AudioData audioData,
-        CancellationToken cancellationToken = default)
+    public Task<SpeechResult> RecognizeAsync(AudioData audioData, CancellationToken cancellationToken = default)
     {
-        using var recognizer =
-            new VoskRecognizer(_model, audioData.SampleRate);
-
-        recognizer.AcceptWaveform(audioData.Data,
-                                  audioData.Data.Length);
-
-        var json = recognizer.FinalResult();
-
-        using var document = JsonDocument.Parse(json);
-
-        var text =
-            document.RootElement
-                .GetProperty("text")
-                .GetString() ?? string.Empty;
-
-        var result = new SpeechResult
+        if (_recognizer.AcceptWaveform(audioData.Data, audioData.Data.Length))
         {
-            Text = text,
-            Timestamp = DateTime.UtcNow
-        };
+            var json = _recognizer.Result();
 
-        ResultRecognized?.Invoke(this, result);
+            using var document = JsonDocument.Parse(json);
 
-        return await Task.FromResult(result);
+            var text = document.RootElement.GetProperty("text").GetString() ?? string.Empty;
+
+            var result = new SpeechResult
+            {
+                Text = text,
+                Timestamp = DateTime.UtcNow
+            };
+
+            ResultRecognized?.Invoke(this, result);
+
+            return Task.FromResult(result);
+        }
+
+        return Task.FromResult(new SpeechResult());
     }
 }
