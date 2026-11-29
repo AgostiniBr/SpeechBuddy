@@ -1,5 +1,5 @@
-﻿using SpeechBuddy.Core.Interfaces;
-using SpeechBuddy.Core.Models;
+﻿using SpeechBuddy.Core;
+using SpeechBuddy.Core.Interfaces;
 using System.Text.Json;
 using Vosk;
 

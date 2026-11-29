@@ -1,4 +1,4 @@
-namespace SpeechBuddy.Core.Models;
+namespace SpeechBuddy.Core;
 
 public class SpeechResult
 {

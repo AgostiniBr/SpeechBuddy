@@ -1,1 +1,0 @@
-This folder contains domain service contracts and implementations that belong to SpeechBuddy.Core.

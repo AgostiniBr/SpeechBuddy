@@ -1,6 +1,4 @@
-﻿using SpeechBuddy.Core.Models;
-using SpeechBuddy.Infrastructure.Audio;
-using SpeechBuddy.Infrastructure.Recognizers;
+﻿using SpeechBuddy.Core;
 
 namespace SpeechBuddy.Console;
 

@@ -8,9 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="Vosk" Version="0.3.38" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SpeechBuddy.Core\SpeechBuddy.Core.csproj" />
-    <ProjectReference Include="..\SpeechBuddy.Infrastructure\SpeechBuddy.Infrastructure.csproj" />
-    <ProjectReference Include="..\SpeechBuddy.Platform\SpeechBuddy.Platform.csproj" />
   </ItemGroup>
 
 </Project>
