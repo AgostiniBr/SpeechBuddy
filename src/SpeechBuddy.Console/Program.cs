@@ -1,26 +1,44 @@
-﻿using SpeechBuddy.Core.Interfaces;
-using SpeechBuddy.Core.Models;
-using SpeechBuddy.Infrastructure.Recognizers;
+﻿using NAudio.Wave;
+using Vosk;
 
 Console.WriteLine("SpeechBuddy");
-Console.WriteLine("Primeiro teste");
+Console.WriteLine("Listening...");
 Console.WriteLine();
 
-ISpeechRecognizer recognizer = new VoskSpeechRecognizer();
+Vosk.Vosk.SetLogLevel(0);
 
-var audioData = new AudioData
+var modelPath =
+    @"D:\Agostini\SpeechBuddy\assets\models\vosk-model-small-pt-0.3";
+
+var model = new Model(modelPath);
+
+var recognizer =
+    new VoskRecognizer(model, 16000.0f);
+
+using var microphone = new WaveIn
 {
-    Data = Array.Empty<byte>(),
-    Channels = 1,
-    SampleRate = 16000,
-    Timestamp = DateTime.UtcNow
+    WaveFormat = new WaveFormat(
+        16000,
+        16,
+        1)
 };
 
-var result = await recognizer.RecognizeAsync(audioData);
+microphone.DataAvailable += (_, e) =>
+{
+    if (recognizer.AcceptWaveform(
+            e.Buffer,
+            e.BytesRecorded))
+    {
+        Console.WriteLine(
+            recognizer.Result());
+    }
+};
 
-Console.WriteLine($"Resultado: {result.Text}");
+microphone.StartRecording();
 
-Console.WriteLine();
-Console.WriteLine("Pressione ENTER para sair.");
+Console.WriteLine(
+    "Fale algo. ENTER para encerrar.");
 
 Console.ReadLine();
+
+microphone.StopRecording();

@@ -12,10 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Audio\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\SpeechBuddy.Core\SpeechBuddy.Core.csproj" />
   </ItemGroup>
 
